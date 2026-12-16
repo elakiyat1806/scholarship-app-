@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribal Scholarship App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+
+        <!-- Welcome Screen -->
+        <section id="welcome" class="screen active">
+            <div class="logo">🎓</div>
+            <h1>ScholarConnect</h1>
+            <p class="tagline">Your Future, Our Support</p>
+
+            <div class="welcome-content">
+                <h2>Welcome Students!</h2>
+                <p>Discover scholarships and get financial support for your education.</p>
+            </div>
+
+            <button class="primary-btn" onclick="showScreen('login')">
+                Student Login
+            </button>
+
+            <button class="secondary-btn" onclick="showScreen('register')">
+                Create Account
+            </button>
+        </section>
+
+        <!-- Login Screen -->
+        <section id="login" class="screen">
+            <button class="back-btn" onclick="showScreen('welcome')">← Back</button>
+
+            <h1>Student Login</h1>
+            <p>Login to continue your scholarship journey.</p>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter password" required>
+
+                <button type="submit" class="primary-btn">Login</button>
+            </form>
+
+            <p class="small-text">
+                Don't have an account?
+                <a href="#" onclick="showScreen('register')">Register</a>
+            </p>
+        </section>
+
+        <!-- Registration Screen -->
+        <section id="register" class="screen">
+            <button class="back-btn" onclick="showScreen('welcome')">← Back</button>
+
+            <h1>Create Account</h1>
+            <p>Register to find suitable scholarships.</p>
+
+            <form id="registerForm">
+                <label>Full Name</label>
+                <input type="text" id="studentName"
+                    placeholder="Enter your name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="studentEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" id="studentPhone"
+                    placeholder="Enter mobile number"
+                    pattern="[0-9]{10}" required>
+
+                <label>Password</label>
+                <input type="password" id="studentPassword"
+                    placeholder="Create password" minlength="6" required>
+
+                <button type="submit" class="primary-btn">
+                    Register
+                </button>
+            </form>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section id="dashboard" class="screen">
+            <div class="top-header">
+                <div>
+                    <p class="small-text">Welcome back,</p>
+                    <h2 id="dashboardName">Student</h2>
+                </div>
+                <div class="profile-icon">👤</div>
+            </div>
+
+            <div class="hero-card">
+                <h2>Find Your Scholarship!</h2>
+                <p>Explore opportunities and achieve your dreams.</p>
+                <button class="light-btn"
+                    onclick="showScreen('scholarships')">
+                    Explore Now →
+                </button>
+            </div>
+
+            <h3>Quick Services</h3>
+
+            <div class="service-grid">
+                <button class="service-card"
+                    onclick="showScreen('scholarships')">
+                    <span>🎓</span>
+                    Scholarships
+                </button>
+
+                <button class="service-card"
+                    onclick="showScreen('tracking')">
+                    <span>📋</span>
+                    Track Status
+                </button>
+
+                <button class="service-card"
+                    onclick="showScreen('documents')">
+                    <span>📁</span>
+                    Documents
+                </button>
+
+                <button class="service-card"
+                    onclick="showScreen('admin')">
+                    <span>🛡️</span>
+                    Admin Demo
+                </button>
+            </div>
+
+            <div class="info-card">
+                <h3>Application Status</h3>
+                <p>Your application status will appear here.</p>
+                <span class="status pending">Pending</span>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </section>
+
+        <!-- Scholarship Screen -->
+        <section id="scholarships" class="screen">
+            <button class="back-btn" onclick="showScreen('dashboard')">← Dashboard</button>
+            <h1>Scholarships</h1>
+            <p>Explore available opportunities.</p>
+
+            <div class="info-card">
+                <h3>Post Matric Scholarship</h3>
+                <p>Educational financial support for eligible students.</p>
+                <button class="primary-btn"
+                    onclick="showScreen('documents')">Apply Now</button>
+            </div>
+
+            <div class="info-card">
+                <h3>Tribal Welfare Scholarship</h3>
+                <p>Financial assistance for eligible tribal students.</p>
+                <button class="primary-btn"
+                    onclick="showScreen('documents')">Apply Now</button>
+            </div>
+        </section>
+
+        <!-- Tracking Screen -->
+        <section id="tracking" class="screen">
+            <button class="back-btn" onclick="showScreen('dashboard')">← Dashboard</button>
+            <h1>Track Application</h1>
+            <div class="info-card">
+                <h3>Application Status</h3>
+                <p>Application ID: DEMO001</p>
+                <span class="status pending">Pending</span>
+                <p>Your application is waiting for admin review.</p>
+            </div>
+        </section>
+
+        <!-- Documents Screen -->
+        <section id="documents" class="screen">
+            <button class="back-btn" onclick="showScreen('dashboard')">← Dashboard</button>
+            <h1>Document Upload</h1>
+            <p>Select your documents for this demo application.</p>
+
+            <form id="documentForm">
+                <label>Student ID Proof</label>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+                <label>Income Certificate</label>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+                <label>Community Certificate</label>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+
+                <button type="submit" class="primary-btn">
+                    Submit Demo Application
+                </button>
+            </form>
+        </section>
+
+        <!-- Admin Demo Screen -->
+        <section id="admin" class="screen">
+            <button class="back-btn" onclick="showScreen('dashboard')">← Dashboard</button>
+            <h1>Admin Dashboard</h1>
+            <p>Demo application review.</p>
+
+            <div class="info-card">
+                <h3 id="adminStudent">Student Application</h3>
+                <p>Application ID: DEMO001</p>
+                <span id="adminStatus" class="status pending">Pending</span>
+
+                <button class="primary-btn"
+                    onclick="updateStatus('Approved')">Approve</button>
+
+                <button class="secondary-btn"
+                    onclick="updateStatus('Rejected')">Reject</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
